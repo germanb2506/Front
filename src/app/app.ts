@@ -1,11 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { EjemploHttp } from "./domains/Ejemplos/ejemplo-http/ejemplo-http";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [EjemploHttp],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('Front');

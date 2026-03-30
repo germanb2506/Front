@@ -1,0 +1,64 @@
+<div class="container">
+  <h1>HTTP Engine Lab</h1>
+  <p class="subtitle">Demostración avanzada de patrones de consumo API en Angular 21</p>
+
+  <div class="button-group">
+    <button class="btn-primary" (click)="consumirObservable()">
+      <span>📡</span> Observable
+    </button>
+    <button class="btn-secondary" (click)="consumirAsync()">
+      <span>⚡</span> Async/Await
+    </button>
+    <button class="btn-accent" (click)="dispararPostResource()">
+      <span>💎</span> Trigger Resource
+    </button>
+  </div>
+
+  <!-- SECCIÓN MANUAL -->
+  <div class="card">
+    <h3>
+      <span>🛠️</span> Manual Request
+      @if (cargando()) {
+        <span class="status-badge status-loading">Consultando...</span>
+      } @else if (datosManuales()) {
+        <span class="status-badge status-success">Completado</span>
+      }
+    </h3>
+
+    @if (cargando()) {
+      <div class="loader-bar"></div>
+    }
+
+    <div class="code-viewer">
+      <pre>{{ datosManuales() | json }}</pre>
+    </div>
+  </div>
+
+  <!-- SECCIÓN RESOURCE -->
+  <div class="card">
+    <h3>
+      <span>📦</span> Reactive Resource (Signal)
+      @if (consumoHttp.productsResource.isLoading()) {
+        <span class="status-badge status-loading">Trabajando...</span>
+      } @else if (consumoHttp.productsResource.error()) {
+        <span class="status-badge status-error">Error</span>
+      } @else {
+        <span class="status-badge status-success">Sincronizado</span>
+      }
+    </h3>
+
+    @if (consumoHttp.productsResource.isLoading()) {
+      <div class="loader-bar" style="background: #0984e3;"></div>
+    }
+
+    @if (consumoHttp.productsResource.error()) {
+      <div style="color: #d63031; margin-bottom: 15px; font-weight: 500;">
+        ⚠️ No se pudo procesar la solicitud del recurso.
+      </div>
+    }
+
+    <div class="code-viewer">
+      <pre style="border-left-color: #0984e3;">{{ consumoHttp.productsResource.value() | json }}</pre>
+    </div>
+  </div>
+</div>
